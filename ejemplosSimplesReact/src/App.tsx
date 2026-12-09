@@ -3,10 +3,8 @@ import './App.css'
 import { Productos } from './pages/Productos'
 import { Contacto } from './pages/Contacto'
 import { Alumno } from './components/Alumno'
-import { PartidoPopular } from './pages/PartidoPopular'
-import { PSOE } from './pages/PSOE'
-import { Vox1 } from './pages/Vox'
-import { FA } from './pages/FrenteAmplio'
+import { PartidoPolitico } from './components/PartidoPolitico'
+import { partidos } from './data/partidos'
 import Ejem01 from './pages/Ejem01'
 import Ejem02 from './pages/Ejem02'
 import Ejem03 from './pages/Ejem03'
@@ -19,20 +17,27 @@ import Ejem09 from './pages/Ejem09'
 import Ejem10 from './pages/Ejem10'
 import Ejem11 from './pages/Ejem11'
 import Ejem12 from './pages/Ejem12'
+import Ejem13 from './pages/Ejem13'
+import Ejem14 from './pages/Ejem14'
+import Ejem15 from './pages/Ejem15'
+import Ejem16 from './pages/Ejem16'
+import Ejem17 from './pages/Ejem17'
+import Ejem18 from './pages/Ejem18'
+import DetectarInactividad from './components/DetectarInactividad'
+
 
 
 function App() {
 
   return (
     <>
-      <nav className='flex gap-6 justify-center p-4'>
+      <nav className='flex gap-4 justify-center p-4'>
         <Link to="/">Principio</Link>
         <Link to="/contacto">Contacto</Link>
         <Link to="/productos">Productos</Link>
-        <Link to="/partidopopular">PP</Link>
-        <Link to="/partidosocialista">PSOE</Link>
-        <Link to="/vox">Vox</Link>
-        <Link to="/frenteamplio">FA</Link>
+        {partidos.map(p => (
+          <Link key={p.ruta} to={p.ruta}>{p.nombreCorto}</Link>
+        ))}
         <Link to="/ejem01">Ej01</Link>
         <Link to="/ejem02">Ej02</Link>
         <Link to="/ejem03">Ej03</Link>
@@ -45,6 +50,12 @@ function App() {
         <Link to="/ejem10">Ej10</Link>
         <Link to="/ejem11">Ej11</Link>
         <Link to="/ejem12">Ej12</Link>
+        <Link to="/ejem13">Ej13</Link>
+        <Link to="/ejem14">Ej14</Link>
+        <Link to="/ejem15">Ej15</Link>
+        <Link to="/ejem16">Ej16</Link>
+        <Link to="/ejem17">Ej17</Link>
+        <Link to="/ejem18">Ej18</Link>
       </nav>
       <Routes>
         <Route
@@ -53,15 +64,15 @@ function App() {
             <main className="mt-36 text-center">
               <h1 className="text-4xl text-blue-700 p-4">Bienvenido</h1>
               <Alumno nombre="Manuel" edad={20} />
+              <DetectarInactividad />
             </main>
           }
         />
         <Route path="/productos" element={<Productos />}/>
         <Route path="/contacto" element={<Contacto />}/>
-        <Route path="/partidopopular" element={<PartidoPopular/>}/>
-        <Route path="/partidosocialista" element={<PSOE/>}/>
-        <Route path="/vox" element={<Vox1/>}/>
-        <Route path="/frenteamplio" element={<FA/>}/>
+        {partidos.map(({ ruta, ...props }) => (
+          <Route key={ruta} path={ruta} element={<PartidoPolitico {...props} />} />
+        ))}
         {/* Route[path="/ejem$$" element={<Ejem$$}]/*12 */} 
         <Route path="/ejem01" element={<Ejem01/>} />
         <Route path="/ejem02" element={<Ejem02/>} />
@@ -75,6 +86,12 @@ function App() {
         <Route path="/ejem10" element={<Ejem10/>} />
         <Route path="/ejem11" element={<Ejem11/>} />
         <Route path="/ejem12" element={<Ejem12/>} /> 
+        <Route path="/ejem13" element={<Ejem13/>} /> 
+        <Route path="/ejem14" element={<Ejem14/>} /> 
+        <Route path="/ejem15" element={<Ejem15/>} /> 
+        <Route path="/ejem16" element={<Ejem16/>} />
+        <Route path="/ejem17" element={<Ejem17/>} />
+        <Route path="/ejem18" element={<Ejem18/>} /> 
       </Routes>
     </>
   )
