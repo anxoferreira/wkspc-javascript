@@ -25,10 +25,7 @@ import Ejem17 from './pages/Ejem17'
 import Ejem18 from './pages/Ejem18'
 import DetectarInactividad from './components/DetectarInactividad'
 
-
-
 function App() {
-
   return (
     <>
       <nav className='flex gap-4 justify-center p-4'>
@@ -68,30 +65,31 @@ function App() {
             </main>
           }
         />
-        <Route path="/productos" element={<Productos />}/>
-        <Route path="/contacto" element={<Contacto />}/>
+        <Route path="/productos" element={<Productos />} />
+        <Route path="/contacto" element={<Contacto />} />
         {partidos.map(({ ruta, ...props }) => (
           <Route key={ruta} path={ruta} element={<PartidoPolitico {...props} />} />
         ))}
-        {/* Route[path="/ejem$$" element={<Ejem$$}]/*12 */} 
-        <Route path="/ejem01" element={<Ejem01/>} />
-        <Route path="/ejem02" element={<Ejem02/>} />
-        <Route path="/ejem03" element={<Ejem03/>} />
-        <Route path="/ejem04" element={<Ejem04/>} />
-        <Route path="/ejem05" element={<Ejem05/>} />
-        <Route path="/ejem06" element={<Ejem06/>} />
-        <Route path="/ejem07" element={<Ejem07/>} />
-        <Route path="/ejem08" element={<Ejem08/>} />
-        <Route path="/ejem09" element={<Ejem09/>} />
-        <Route path="/ejem10" element={<Ejem10/>} />
-        <Route path="/ejem11" element={<Ejem11/>} />
-        <Route path="/ejem12" element={<Ejem12/>} /> 
-        <Route path="/ejem13" element={<Ejem13/>} /> 
-        <Route path="/ejem14" element={<Ejem14/>} /> 
-        <Route path="/ejem15" element={<Ejem15/>} /> 
-        <Route path="/ejem16" element={<Ejem16/>} />
-        <Route path="/ejem17" element={<Ejem17/>} />
-        <Route path="/ejem18" element={<Ejem18/>} /> 
+        <Route path="/ejem01" element={<Ejem01 />} />
+        <Route path="/ejem02" element={<Ejem02 />} />
+        <Route path="/ejem03" element={<Ejem03 />} />
+        <Route path="/ejem04" element={<Ejem04 />} />
+        <Route path="/ejem05" element={<Ejem05 />} />
+        <Route path="/ejem06" element={<Ejem06 />} />
+        <Route path="/ejem07" element={<Ejem07 />} />
+        <Route path="/ejem08" element={<Ejem08 />} />
+        <Route path="/ejem09" element={<Ejem09 />} />
+        <Route path="/ejem10" element={<Ejem10 />} />
+        <Route path="/ejem11" element={<Ejem11 />} />
+        <Route path="/ejem12" element={<Ejem12 />} />
+        <Route path="/ejem13" element={<Ejem13 />} />
+        <Route path="/ejem14" element={<Ejem14 />} />
+        <Route path="/ejem15" element={<Ejem15 />} />
+        <Route path="/ejem15/:id" element={<Ejem15 />} />
+        <Route path="/ejem16" element={<Ejem16 />} />
+        <Route path="/ejem17" element={<Ejem17 />} />
+        <Route path="/ejem18" element={<Ejem18 />} />
+        <Route path='*' element={<p>Pagina no encontrada</p>} />
       </Routes>
     </>
   )
