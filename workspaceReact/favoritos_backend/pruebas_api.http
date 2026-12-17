@@ -1,1 +1,8 @@
 GET http://localhost:3000/api/health HTTP/1.1
+
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+{
+    "email": "sergio.est.sot@edu.cebem.es",
+    "password": "Ad1234"
+}
